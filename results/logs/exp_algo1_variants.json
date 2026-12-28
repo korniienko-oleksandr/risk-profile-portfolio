@@ -1,0 +1,122 @@
+{
+ "min": {
+  "A": [
+   "BTC-USD",
+   "EEM",
+   "ETH-USD",
+   "EWJ",
+   "TLT",
+   "VNQ",
+   "XLE",
+   "XLP",
+   "XLU",
+   "ovdp_fx",
+   "ovdp_uah"
+  ],
+  "loss": 17.04773297395031,
+  "eps": [
+   [
+    "VTI",
+    "QQQ",
+    "TIP",
+    "SHV",
+    "ETH-USD",
+    "ovdp_uah",
+    "ovdp_fx"
+   ],
+   0.23219001953298668,
+   0.015880542500492006,
+   4
+  ]
+ },
+ "max": {
+  "A": [
+   "AGG",
+   "BTC-USD",
+   "EEM",
+   "ETH-USD",
+   "VNQ",
+   "VTI",
+   "XLE",
+   "XLP",
+   "XLU",
+   "ovdp_fx",
+   "ovdp_uah"
+  ],
+  "loss": 10.928162582603553,
+  "eps": [
+   [
+    "VTI",
+    "QQQ",
+    "TIP",
+    "SHV",
+    "ETH-USD",
+    "ovdp_uah",
+    "ovdp_fx"
+   ],
+   0.23219001953296417,
+   0.015880542500492006,
+   3
+  ]
+ },
+ "mu": {
+  "A": [
+   "BTC-USD",
+   "ETH-USD",
+   "QQQ",
+   "TIP",
+   "VNQ",
+   "VWO",
+   "XLE",
+   "XLP",
+   "XLU",
+   "ovdp_fx",
+   "ovdp_uah"
+  ],
+  "loss": 2.6521397541397413,
+  "eps": [
+   [
+    "VTI",
+    "QQQ",
+    "TIP",
+    "SHV",
+    "ETH-USD",
+    "ovdp_uah",
+    "ovdp_fx"
+   ],
+   0.23219001953297563,
+   0.015880542500492006,
+   3
+  ]
+ },
+ "var": {
+  "A": [
+   "BTC-USD",
+   "ETH-USD",
+   "SHV",
+   "VIG",
+   "VNQ",
+   "VWO",
+   "XLE",
+   "XLP",
+   "XLU",
+   "ovdp_fx",
+   "ovdp_uah"
+  ],
+  "loss": 13.421144774802332,
+  "eps": [
+   [
+    "VTI",
+    "QQQ",
+    "VIG",
+    "SHV",
+    "ETH-USD",
+    "ovdp_uah",
+    "ovdp_fx"
+   ],
+   0.4588717233658655,
+   0.005073585543116032,
+   3
+  ]
+ }
+}
