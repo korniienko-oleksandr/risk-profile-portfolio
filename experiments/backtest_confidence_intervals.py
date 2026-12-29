@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Кількісна оцінка довірчих інтервалів коефіцієнта Sharpe для однорозбиттєвого
+Кількісна оцінка довірчих інтервалів відношення дохідність/волатильність для однорозбиттєвого
 out-of-sample бектесту на множині A* (розд. 3.4) через bootstrap-
 ресемплінг тестового періоду (без повторного навчання ваг - ваги технології,
 рівноважного і класичного Марковіца зафіксовані на train, як і в основному
 бектесті; варіюється лише те, які місяці test-періоду потрапляють у вибірку
-для оцінки Sharpe).
+для оцінки цього відношення).
 """
 import repo_paths  # noqa: F401
 import numpy as np
@@ -26,7 +26,7 @@ assert len(test_star) == len(test)
 Sigma_train, mu_train = tc.fit_sigma_mu(train, A_star)
 
 
-def sharpe(port_ret):
+def ret_vol(port_ret):
     m, s = port_ret.mean(), port_ret.std(ddof=1)
     if s == 0:
         return np.nan
@@ -116,7 +116,7 @@ def report_paired(stat_name, stat_fn):
     return stats
 
 
-stats_sharpe = report_paired("коефіцієнта Sharpe", sharpe)
+stats_ratio = report_paired("відношення дохідність/волатильність", ret_vol)
 
 
 def ann_vol(port_ret):

@@ -10,7 +10,7 @@ from scipy.optimize import linprog
 import technology_core as tc
 from param_qp import LOHI, Problem, build_path, lipschitz, merge, solve_qp
 from working_set import CLASS_OF, PathEval, build_working_set, full_statistics
-from reduction_guarantee import true_loss
+from reduction_guarantee import exact_loss
 
 ret = tc.load_returns()
 ALL = tc.ALL_ASSETS
@@ -31,7 +31,7 @@ def embed(assets, w):
 
 def st(v, te):
     s = tc.perf_stats(v, te)
-    return [s["ann_return"], s["ann_vol"], s["sharpe"], s["max_drawdown"]]
+    return [s["ann_return"], s["ann_vol"], s["ret_vol"], s["max_drawdown"]]
 
 
 def show(n, s):
@@ -123,10 +123,9 @@ def blocks(ret, title, verbose=True):
             r = t_.values @ v
             r[0] -= to * 0.001
             prev[n] = v
-            cum = np.cumprod(1 + r)
             vol = r.std(ddof=1) * 12**0.5
             a = (1 + r.mean()) ** 12 - 1
-            rec[n].append((a, vol, a / vol, (cum / np.maximum.accumulate(cum) - 1).min(), to * 0.001))
+            rec[n].append((a, vol, a / vol, tc.max_drawdown(r), to * 0.001))
     for n in names:
         M = np.array(rec[n])
         print(
@@ -314,7 +313,7 @@ for nm, d in (("гривня", ret), ("долар", usd)):
     p_, _ = build_path(Problem(S_[np.ix_(ix, ix)], m_[ix], c_[ix]))
     f_, _ = build_path(Problem(S_, m_, c_))
     print(
-        f"  {nm}: A* {A}; втрата A* до {100*true_loss(S_, m_, c_, ix, p_, f_)[0]:.2f}%, L(A*)={lipschitz(p_):.3f}; A_eps {w_['assets']}, втрата {100*true_loss(S_, m_, c_, w_['I'], w_['path'], f_)[0]:.4f}%, межа {100*w_['rel_bound']:.3f}%, відрізків {len(merge(w_['path']))}, L={lipschitz(w_['path']):.3f}"
+        f"  {nm}: A* {A}; втрата A* до {100*exact_loss(S_, m_, c_, ix, p_, f_)[0]:.2f}%, L(A*)={lipschitz(p_):.3f}; A_eps {w_['assets']}, втрата {100*exact_loss(S_, m_, c_, w_['I'], w_['path'], f_)[0]:.4f}%, межа {100*w_['rel_bound']:.3f}%, відрізків {len(merge(w_['path']))}, L={lipschitz(w_['path']):.3f}"
     )
     print(
         "    річна волатильність ОВДП: грн %.4f, вал %.4f; річна дохідність %.4f, %.4f; кореляція з VTI %.2f, %.2f"

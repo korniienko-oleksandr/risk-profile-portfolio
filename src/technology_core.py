@@ -321,16 +321,22 @@ def solve_markowitz(Sigma, mu, lam=LAM):
     return res.x
 
 
+def max_drawdown(port_ret):
+    """Найбільша просадка (від'ємне число або 0). Ряд вартості починається з початкового
+    капіталу 1, тому збиток першого місяця теж ураховано."""
+    wealth = np.r_[1.0, np.cumprod(1.0 + np.asarray(port_ret, float))]
+    return float((wealth / np.maximum.accumulate(wealth) - 1.0).min())
+
+
 def perf_stats(weights, test_returns):
+    """ann_return = (1 + середня місячна дохідність)^12 - 1; ann_vol = ст. відхилення * sqrt(12);
+    ret_vol = ann_return / ann_vol (безризикову ставку не віднято, тому це не коефіцієнт Шарпа)."""
     port_ret = test_returns.values @ weights
     mean_m, std_m = port_ret.mean(), port_ret.std(ddof=1)
     ann_ret = (1 + mean_m) ** 12 - 1
     ann_vol = std_m * np.sqrt(12)
-    sharpe = ann_ret / ann_vol if ann_vol > 0 else np.nan
-    cum = np.cumprod(1 + port_ret)
-    running_max = np.maximum.accumulate(cum)
-    max_dd = ((cum - running_max) / running_max).min()
-    return dict(ann_return=ann_ret, ann_vol=ann_vol, sharpe=sharpe, max_drawdown=max_dd)
+    ret_vol = ann_ret / ann_vol if ann_vol > 0 else np.nan
+    return dict(ann_return=ann_ret, ann_vol=ann_vol, ret_vol=ret_vol, max_drawdown=max_drawdown(port_ret))
 
 
 # ---------------------------------------------------------------------------

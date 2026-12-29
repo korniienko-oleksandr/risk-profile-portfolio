@@ -11,7 +11,7 @@ import numpy as np
 from sklearn.covariance import LedoitWolf
 import technology_core as tc
 from param_qp import LOHI, Problem, build_path, kkt_residual, lipschitz, merge, w_at
-from reduction_guarantee import certify, reduce_with_guarantee, true_loss
+from reduction_guarantee import certify, exact_loss, grid_loss, reduce_with_guarantee
 
 ret = tc.load_returns()
 ALL = tc.ALL_ASSETS
@@ -65,19 +65,21 @@ print(
 
 
 def line(name, I, path, cert=None):
-    rel, ab, per = true_loss(Sig, mu, cls, I, path, fp)
+    rel, ab, r_, _ = exact_loss(Sig, mu, cls, I, path, fp)  # точний максимум за R з [0,1]
+    gr = grid_loss(Sig, mu, cls, I, path, fp)[:, 1]  # сітка - лише для найменшої втрати
     lm = np.linalg.eigvalsh(Sig[np.ix_(I, I)])[0]
     lr = np.linalg.eigvalsh(raw[np.ix_(I, I)])[0]
-    g = [v for _, v in per]
     print(
-        f"{name:42s} n={len(I):2d} втрата {100*min(g):.4f}-{100*rel:.4f}% абс {ab:.2e}"
+        f"{name:42s} n={len(I):2d} втрата {100*gr.min():.4f}-{100*rel:.4f}% (найбільша за R={r_:.4f}) абс {ab:.2e}"
         + (f" межа {100*cert:.4f}%" if cert is not None else "")
         + f" відр. {len(merge(path))} L={lipschitz(path):.4f} lam_min LW {lm:.3e} сира {lr:.3e}"
     )
     return dict(
         n=len(I),
-        min=100 * min(g),
+        min=100 * gr.min(),
         max=100 * rel,
+        R_max=r_,
+        max_abs=ab,
         bound=None if cert is None else 100 * cert,
         K=len(merge(path)),
         L=lipschitz(path),
@@ -164,7 +166,7 @@ for clusters in (False, True):
                 t = time.perf_counter()
                 f, _ = build_path(Problem(S_, m_, c_))
                 t2 = time.perf_counter() - t
-                rel, ab, _ = true_loss(S_, m_, c_, r["I"], r["path"], f, 21)
+                rel, ab = exact_loss(S_, m_, c_, r["I"], r["path"], f)[:2]
                 kk = max(kkt_residual(r["P"], q, x) for q in r["path"] for x in (q.lo, (q.lo + q.hi) / 2, q.hi))
                 rows.append(
                     (

@@ -30,7 +30,7 @@ for i, (n, l) in enumerate(
     M = np.array(J["blocks"][n])
     ax[0].bar(x + (i - 2) * 0.16, M[:, 2], 0.15, color=C5[i], label=l)
     ax[1].bar(x + (i - 2) * 0.16, 100 * M[:, 3], 0.15, color=C5[i])
-for a, t in zip(ax, ("Sharpe", "Найбільша просадка, %")):
+for a, t in zip(ax, ("Дохідність / волатильність", "Найбільша просадка, %")):
     a.set_xticks(x)
     a.set_xticklabels(P)
     a.set_ylabel(t)
@@ -67,7 +67,7 @@ for i, (l, c, m) in enumerate((("R = 0,2", C5[0], "o"), ("R = 0,5", C5[1], "s"),
     plt.plot([float(k) for k in L], [J["lam"][k][i][2] for k in L], color=c, marker=m, lw=2, label=l)
 plt.axvline(0.5, ls="--", color="gray")
 plt.xlabel("λ")
-plt.ylabel("Sharpe поза вибіркою")
+plt.ylabel("Дохідність / волатильність")
 plt.grid(axis="y", alpha=0.3)
 plt.legend(frameon=False)
 plt.tight_layout()

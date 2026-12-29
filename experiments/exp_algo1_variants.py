@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import technology_core as tc
 from param_qp import Problem, build_path, w_at
-from reduction_guarantee import reduce_with_guarantee, true_loss
+from reduction_guarantee import exact_loss, reduce_with_guarantee
 from working_set import build_working_set, full_statistics
 
 ret = tc.load_returns()
@@ -92,7 +92,7 @@ out = {}
 def loss(names):
     I = sorted(ix[a] for a in names)
     p, _ = build_path(Problem(Sig[np.ix_(I, I)], mu[I], cls[I]))
-    return 100 * true_loss(Sig, mu, cls, I, p, fp)[0]
+    return 100 * exact_loss(Sig, mu, cls, I, p, fp)[0]
 
 
 def eps(names, e=0.01):
@@ -100,7 +100,7 @@ def eps(names, e=0.01):
     return (
         [ALL[i] for i in r["I"]],
         100 * r["rel_bound"],
-        100 * true_loss(Sig, mu, cls, r["I"], r["path"], fp)[0],
+        100 * exact_loss(Sig, mu, cls, r["I"], r["path"], fp)[0],
         r["iters"],
     )
 

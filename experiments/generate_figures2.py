@@ -16,18 +16,18 @@ OUT = FIGURES
 plt.rcParams.update({"font.size": 11, "font.family": "DejaVu Sans"})
 
 # ---------------------------------------------------------------------------
-# Рис. 3.10: Крива диверсифікації Sharpe(n) - аналітична формула розд. 3.5
+# Рис. 3.10: Крива диверсифікації дохідність/волатильність від n - аналітична формула розд. 3.5
 # ---------------------------------------------------------------------------
 fig, ax = plt.subplots(figsize=(7.5, 5))
 n_grid = np.arange(1, 26)
 for rho, style in [(0.3, "-"), (0.5, "--"), (0.7, ":")]:
     sigma_p = np.sqrt(rho + (1 - rho) / n_grid)
-    sharpe_rel = 1.0 / sigma_p  # нормовано відносно mu/sigma=1 для однієї акції
-    ax.plot(n_grid, sharpe_rel, style, label=f"ρ={rho}", linewidth=1.8)
+    ratio_rel = 1.0 / sigma_p  # нормовано відносно mu/sigma=1 для однієї акції
+    ax.plot(n_grid, ratio_rel, style, label=f"ρ={rho}", linewidth=1.8)
 ax.axvspan(8, 12, color="gray", alpha=0.15, label="Орієнтовний практичний діапазон (8-12)")
 ax.set_xlabel("Кількість активів n")
-ax.set_ylabel("Відносний Sharpe (нормовано)")
-ax.set_title("Аналітична крива насичення диверсифікації Sharpe(n,ρ)")
+ax.set_ylabel("Відносне значення (нормовано)")
+ax.set_title("Аналітична крива насичення диверсифікації")
 ax.legend(fontsize=9)
 ax.grid(alpha=0.3)
 plt.tight_layout()

@@ -62,8 +62,8 @@ stats_mvo = tc.perf_stats(w_mvo, test_star)
 stats_mvo["portfolio"] = "Класичний Марковіц (без персоналізації)"
 results.append(stats_mvo)
 
-df = pd.DataFrame(results)[["portfolio", "ann_return", "ann_vol", "sharpe", "max_drawdown"]]
-df.columns = ["Портфель", "Річна дохідність", "Річна волатильність", "Sharpe", "Макс. просадка"]
+df = pd.DataFrame(results)[["portfolio", "ann_return", "ann_vol", "ret_vol", "max_drawdown"]]
+df.columns = ["Портфель", "Річна дохідність", "Річна волатильність", "Дохідність / волатильність", "Макс. просадка"]
 for c in df.columns[1:]:
     df[c] = df[c].map(lambda x: f"{x:.4f}")
 print(df.to_string(index=False))

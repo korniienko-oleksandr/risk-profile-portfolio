@@ -28,11 +28,11 @@ def perf_stats(monthly_rets):
     mean_m, std_m = monthly_rets.mean(), monthly_rets.std(ddof=1)
     ann_ret = (1 + mean_m) ** 12 - 1
     ann_vol = std_m * np.sqrt(12)
-    sharpe = ann_ret / ann_vol if ann_vol > 0 else np.nan
-    cum = np.cumprod(1 + monthly_rets)
+    ret_vol = ann_ret / ann_vol if ann_vol > 0 else np.nan
+    cum = np.r_[1.0, np.cumprod(1 + monthly_rets)]  # ряд вартості починається з початкового капіталу
     running_max = np.maximum.accumulate(cum)
     max_dd = ((cum - running_max) / running_max).min()
-    return dict(ann_return=ann_ret, ann_vol=ann_vol, sharpe=sharpe, max_drawdown=max_dd)
+    return dict(ann_return=ann_ret, ann_vol=ann_vol, ret_vol=ret_vol, max_drawdown=max_dd)
 
 
 # ---------------------------------------------------------------------------
@@ -136,30 +136,30 @@ print("=" * 100)
 for R in R_LEVELS:
     print(f"\n--- Технологія R={R} ---")
     df = pd.DataFrame(all_rows[R])[
-        ["block", "period", "n_assets", "ann_return", "ann_vol", "sharpe", "max_drawdown", "turnover", "tcost"]
+        ["block", "period", "n_assets", "ann_return", "ann_vol", "ret_vol", "max_drawdown", "turnover", "tcost"]
     ]
     print(df.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
 print("\n--- Рівноважний (equal-weight, на A* технології) ---")
 print(
     pd.DataFrame(eq_rows)[
-        ["block", "period", "ann_return", "ann_vol", "sharpe", "max_drawdown", "turnover", "tcost"]
+        ["block", "period", "ann_return", "ann_vol", "ret_vol", "max_drawdown", "turnover", "tcost"]
     ].to_string(index=False, float_format=lambda x: f"{x:.4f}")
 )
 
 print("\n--- Класичний Марковіц (без класових обмежень) ---")
 print(
     pd.DataFrame(mvo_rows)[
-        ["block", "period", "ann_return", "ann_vol", "sharpe", "max_drawdown", "turnover", "tcost"]
+        ["block", "period", "ann_return", "ann_vol", "ret_vol", "max_drawdown", "turnover", "tcost"]
     ].to_string(index=False, float_format=lambda x: f"{x:.4f}")
 )
 
 # ---------------------------------------------------------------------------
-# Зведена таблиця: середній Sharpe і волатильність по всіх блоках (агрегована
+# Зведена таблиця: середнє відношення дохідність/волатильність і волатильність по всіх блоках (агрегована
 # оцінка стійкості технології до зміни режиму) + сумарний вплив витрат.
 # ---------------------------------------------------------------------------
 print("\n" + "=" * 100)
-print("ЗВЕДЕННЯ ПО ВСІХ РЕЖИМНИХ БЛОКАХ (середнє +/- ст.відхилення Sharpe по блоках)")
+print("ЗВЕДЕННЯ ПО ВСІХ РЕЖИМНИХ БЛОКАХ (середнє +/- ст.відхилення відношення дохідність/волатильність по блоках)")
 print("=" * 100)
 summary = []
 for R in R_LEVELS:
@@ -167,8 +167,8 @@ for R in R_LEVELS:
     summary.append(
         dict(
             portfolio=f"Технологія R={R}",
-            mean_sharpe=df["sharpe"].mean(),
-            std_sharpe=df["sharpe"].std(),
+            mean_ratio=df["ret_vol"].mean(),
+            std_ratio=df["ret_vol"].std(),
             mean_ann_vol=df["ann_vol"].mean(),
             total_tcost=df["tcost"].sum(),
             worst_dd=df["max_drawdown"].min(),
@@ -178,8 +178,8 @@ df_eq = pd.DataFrame(eq_rows)
 summary.append(
     dict(
         portfolio="Рівноважний",
-        mean_sharpe=df_eq["sharpe"].mean(),
-        std_sharpe=df_eq["sharpe"].std(),
+        mean_ratio=df_eq["ret_vol"].mean(),
+        std_ratio=df_eq["ret_vol"].std(),
         mean_ann_vol=df_eq["ann_vol"].mean(),
         total_tcost=df_eq["tcost"].sum(),
         worst_dd=df_eq["max_drawdown"].min(),
@@ -189,8 +189,8 @@ df_mvo = pd.DataFrame(mvo_rows)
 summary.append(
     dict(
         portfolio="Класичний Марковіц",
-        mean_sharpe=df_mvo["sharpe"].mean(),
-        std_sharpe=df_mvo["sharpe"].std(),
+        mean_ratio=df_mvo["ret_vol"].mean(),
+        std_ratio=df_mvo["ret_vol"].std(),
         mean_ann_vol=df_mvo["ann_vol"].mean(),
         total_tcost=df_mvo["tcost"].sum(),
         worst_dd=df_mvo["max_drawdown"].min(),

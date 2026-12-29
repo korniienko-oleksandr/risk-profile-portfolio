@@ -1,0 +1,5 @@
+гаразд: test_drawdown 
+гаразд: test_cvar 
+гаразд: test_exact_loss випадків 22, найбільша різниця із сіткою 20001 точка 1.5e-06
+гаразд: test_exact_loss_zero 
+гаразд: test_certificate 

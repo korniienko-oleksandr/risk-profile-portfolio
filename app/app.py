@@ -258,7 +258,7 @@ for name, weights in [
             Портфель=name,
             Дохідність=f"{stats['ann_return']:.1%}",
             Волатильність=f"{stats['ann_vol']:.1%}",
-            **{"Дох./волат.": f"{stats['sharpe']:.2f}"},
+            **{"Дох./волат.": f"{stats['ret_vol']:.2f}"},
             Просадка=f"{stats['max_drawdown']:.1%}",
         )
     )

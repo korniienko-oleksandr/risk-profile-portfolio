@@ -29,7 +29,7 @@ def st(v):
     return "дох. %.1f%% вол. %.1f%% відн. %.2f просадка %.1f%%" % (
         100 * s["ann_return"],
         100 * s["ann_vol"],
-        s["sharpe"],
+        s["ret_vol"],
         100 * s["max_drawdown"],
     )
 

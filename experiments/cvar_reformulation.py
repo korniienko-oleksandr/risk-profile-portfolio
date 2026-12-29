@@ -91,11 +91,12 @@ def solve_cvar(R, returns):
 
 
 def empirical_cvar(w, returns, beta=BETA):
-    """Емпіричний (сценарний) CVaR_beta портфеля з вагами w на вибірці returns."""
-    losses = -returns[A_STAR].values @ w
-    var = np.quantile(losses, beta)
-    tail = losses[losses >= var]
-    return float(tail.mean()) if len(tail) else float(var)
+    """Емпіричний CVaR_beta портфеля з вагами w: середнє (1-beta)*T найбільших втрат, де останню
+    враховано з дробовою вагою (T=96: чотири найбільші втрати і 0,8 п'ятої, сума поділена на 4,8).
+    Збігається з цільовою функцією лінійної програми в точці w, мінімізованою за zeta й u."""
+    losses = np.sort(-returns[A_STAR].values @ w)[::-1]
+    m = (1 - beta) * len(losses)
+    return float(losses @ np.clip(m - np.arange(len(losses)), 0, 1) / m)
 
 
 def main():
@@ -121,9 +122,11 @@ def main():
         l1_diff = float(np.sum(np.abs(w_mv - w_cvar)))
         cvar_of_mv = empirical_cvar(w_mv, ret)
         cvar_of_cvar = empirical_cvar(w_cvar, ret)
+        assert abs(cvar_of_cvar - res.fun) < 1e-9, "емпіричний CVaR не збігається з оптимумом лінійної програми"
         print(
             f"\n--- R={R:.2f} (n_vars CVaR-LP = {n_vars}, час розв'язання = {dt*1000:.2f} мс, "
-            f"статус={'успіх' if res.success else 'НЕ збіглося: ' + res.message}) ---"
+            f"статус={'успіх' if res.success else 'НЕ збіглося: ' + res.message}; "
+            f"|CVaR - res.fun| = {abs(cvar_of_cvar - res.fun):.1e}) ---"
         )
         print(f"{'Актив':10s} {'MV w*(R)':>10s} {'CVaR w':>10s}")
         for i, a in enumerate(A_STAR):

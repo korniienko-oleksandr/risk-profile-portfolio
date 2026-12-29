@@ -56,7 +56,14 @@ python3 experiments/exp_reduction.py > results/logs/exp_reduction.log
 - `extra_figs.py` — журнал `tau_sensitivity.log`;
 - `fig_eps.py` — результати `exp_backtest_eps.py`;
 - `fig_questionnaire_v2.py` — результати `exp_questionnaire.py`;
-- `exp_rf_tuned.py` — результати `exp_repeat_linear.py`.
+- `exp_rf_tuned.py` і `exp_fixed_orders.py` — результати `exp_repeat_linear.py`;
+- `exp_personal_stop.py` — результати `exp_backtest_eps.py`.
+
+Контрольні приклади для найбільшої просадки, CVaR, точного максимуму втрати й обчисленої межі:
+
+```bash
+python3 experiments/test_checks.py
+```
 
 ## Відповідність розділам дисертації
 
@@ -82,6 +89,7 @@ python3 experiments/exp_reduction.py > results/logs/exp_reduction.log
 | 3.4 | додаткові числа до табл. 3.2–3.2е | `exp_backtest_eps_dod.py` | до 1 хв |
 | 3.3, 3.4 | рис. 3.5а, 3.7–3.9 | `fig_eps.py` | до 10 с |
 | 3.4.1 | табл. 3.2д: найкращий єдиний профіль | `exp_single_profile.py` | до 1 хв |
+| 3.4.1 | табл. 3.2д: правило зупинки прототипу | `exp_personal_stop.py` | до 2 хв |
 | 3.4 | розрахунок на $A^*$ | `practical_backtest.py` | до 10 с |
 | 3.4 | bootstrap-інтервали на $A^*$ | `backtest_confidence_intervals.py` | до 1 хв |
 | 3.4 | чутливість до $\lambda$ на $A^*$ | `lambda_calibration.py` | до 10 с |
@@ -93,6 +101,7 @@ python3 experiments/exp_reduction.py > results/logs/exp_reduction.log
 | 3.7 | рис. 3.12, 3.12а | `fig_questionnaire_v2.py` | до 10 с |
 | 3.7.1 | табл. 3.5в | `exp_length_coverage.py` | 4 хв |
 | 3.7.2 | табл. 3.5г–3.5е | `exp_repeat_linear.py` | 1,0 год |
+| 3.7.2 | табл. 3.5е: фіксовані анкети з чергуванням чинників | `exp_fixed_orders.py` | 35 хв |
 | 3.7.2 | порівняння з лісом із добраним параметром | `exp_rf_tuned.py` | 25 хв |
 | 3.7.2 | вибір варіанта моделі | `exp_rf_improve.py` | `dev`: 4 хв; `test`: 25 хв |
 | 3.7.2 | теоретична межа точності | `exp_hybrid_check.py` | до 1 хв |
@@ -120,7 +129,7 @@ python3 experiments/exp_reduction.py > results/logs/exp_reduction.log
 
 - Усі анкети синтетичні. Відповіді реальних респондентів не використано, тому показники точності моделі профілю стосуються лише прийнятого способу генерування анкет.
 - Дохідності історичні, у гривні, за 96 місяців; вони не є прогнозом.
-- `parse_ovdp.py` потребує вихідного PDF Міністерства фінансів України, якого в репозиторії немає; результат його роботи — `data/ovdp_clean.csv`.
+- `parse_ovdp.py` потребує PDF-копії таблиці Національного банку України, якої в репозиторії немає (джерело вказано в [data/README.md](data/README.md)); результат його роботи — `data/ovdp_clean.csv`.
 - Код призначено для дослідження. Він не є інвестиційною порадою.
 
 ## Публікації

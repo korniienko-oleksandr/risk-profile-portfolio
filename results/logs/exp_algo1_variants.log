@@ -28,9 +28,9 @@
     31 ['VTI', 'QQQ', 'VIG', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx']
     25 ['VTI', 'QQQ', 'VIG', 'SHY', 'TIP', 'ETH-USD', 'ovdp_uah', 'ovdp_fx']
   найбільша відмінність портфелів від основної A_eps (частка капіталу): [0.0, 0.014, 0.0414, 0.0414, 0.1422]
-  старт з tau 0.8 -> (['VTI', 'QQQ', 'TIP', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx'], 0.232190019532997, 0.015880542500492006, 4)
-  старт з tau 0.85 -> (['VTI', 'QQQ', 'TIP', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx'], 0.232190019532997, 0.015880542500492006, 4)
-  старт з tau 0.95 -> (['VTI', 'QQQ', 'VIG', 'TIP', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx'], 0.0, 7.452126810368507e-13, 2)
+  старт з tau 0.8 -> (['VTI', 'QQQ', 'TIP', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx'], 0.2321900195329603, 0.015880542500464175, 4)
+  старт з tau 0.85 -> (['VTI', 'QQQ', 'TIP', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx'], 0.2321900195329603, 0.015880542500464175, 4)
+  старт з tau 0.95 -> (['VTI', 'QQQ', 'VIG', 'TIP', 'SHV', 'ETH-USD', 'ovdp_uah', 'ovdp_fx'], 0.0, 7.552955618160829e-13, 2)
 5. УМОВНИЙ ПРИКЛАД: хеджувальний актив (rho = -0,95 з QQQ) за двох означень ребра
   кореляція з QQQ: -0.95 | з |rho|: ['EEM', 'HEDGE', 'VNQ', 'XLE', 'XLP', 'XLU'] | зі знаком: ['EEM', 'EWJ', 'HEDGE', 'VNQ', 'XLE', 'XLP', 'XLU']
    компонента HEDGE, модуль ['DVY', 'EFA', 'EWJ', 'HEDGE', 'IWM', 'QQQ', 'SDY', 'VIG', 'VTI', 'XLF', 'XLI', 'XLY']
