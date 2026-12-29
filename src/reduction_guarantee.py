@@ -135,11 +135,11 @@ def _loss_on_segment(F, a, b, af, bf, H):
     return ab, max([(N(x) / abs(J(x)), x) for x in cand if abs(J(x)) > tiny] + lim)
 
 
-def exact_loss(Sigma, mu, cls, I, path, full_path=None):
+def exact_loss(Sigma, mu, cls, I, path, full_path=None, lam=0.5):
     """Найбільша втрата для всіх R з [0,1] без сітки: шкалу розбито за точками зламу обох залежностей; на кожній
     частині обидва розв'язки афінні, тому максимум досягається в одній зі скінченної кількості точок.
     Повертає (відносна втрата, абсолютна втрата, R найбільшої відносної, R найбільшої абсолютної)."""
-    F = Problem(Sigma, mu, cls)
+    F = Problem(Sigma, mu, cls, lam)
     if full_path is None:
         full_path, _ = build_path(F)
     T = np.unique(np.r_[0, 1, [q.hi for q in path], [q.hi for q in full_path]])
@@ -157,9 +157,9 @@ def exact_loss(Sigma, mu, cls, I, path, full_path=None):
     return rel[0], ab[0], rel[1], ab[1]
 
 
-def grid_loss(Sigma, mu, cls, I, path, full_path, grid=101):
+def grid_loss(Sigma, mu, cls, I, path, full_path, grid=101, lam=0.5):
     """Втрата на рівномірній сітці - для опису й для перевірки exact_loss: рядки (R, відносна, абсолютна)."""
-    F = Problem(Sigma, mu, cls)
+    F = Problem(Sigma, mu, cls, lam)
     res = []
     for r in np.linspace(0, 1, grid):
         v = np.zeros(len(mu))

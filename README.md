@@ -85,11 +85,12 @@ python3 experiments/test_checks.py
 | 3.3 | найменше власне значення, обумовленість | `theorem2_verification.py` | до 10 с |
 | 3.3 | кусково-афінна залежність $w^*(R)$ на $A^*$ | `theorem2_v3_piecewise_linear.py` | до 10 с |
 | 3.3 | приклад для $R=0{,}5$ | `pryklad_R05.py` | до 10 с |
-| 3.4, 3.4.1, 3.4.2 | табл. 3.2, 3.2а–3.2е | `exp_backtest_eps.py` | 2 хв |
-| 3.4 | додаткові числа до табл. 3.2–3.2е | `exp_backtest_eps_dod.py` | до 1 хв |
+| 3.4, 3.4.1, 3.4.2 | табл. 3.2, 3.2а–3.2д, 3.2є | `exp_backtest_eps.py` | 2 хв |
+| 3.4 | додаткові числа до табл. 3.2–3.2д, 3.2є | `exp_backtest_eps_dod.py` | до 1 хв |
 | 3.3, 3.4 | рис. 3.5а, 3.7–3.9 | `fig_eps.py` | до 10 с |
 | 3.4.1 | табл. 3.2д: найкращий єдиний профіль | `exp_single_profile.py` | до 1 хв |
 | 3.4.1 | табл. 3.2д: правило зупинки прототипу | `exp_personal_stop.py` | до 2 хв |
+| 3.4.1 | табл. 3.2е: правило зупинки й стала довжина | `exp_adaptive_value.py` | до 2 хв |
 | 3.4 | розрахунок на $A^*$ | `practical_backtest.py` | до 10 с |
 | 3.4 | bootstrap-інтервали на $A^*$ | `backtest_confidence_intervals.py` | до 1 хв |
 | 3.4 | чутливість до $\lambda$ на $A^*$ | `lambda_calibration.py` | до 10 с |

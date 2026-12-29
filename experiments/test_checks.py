@@ -79,6 +79,18 @@ def test_exact_loss_zero():
     )  # та сама множина: втрата нульова і за J* = 0
 
 
+def test_loss_lambda():
+    """Перевірка втрати враховує переданий lambda, а не стале 0,5."""
+    ix = [tc.ALL_ASSETS.index(a) for a in tc.build_A_star(ret)[0]]
+    for lam in (0.2, 0.8):
+        f, _ = build_path(Problem(Sig, mu, cls, lam))
+        p, _ = build_path(Problem(Sig[np.ix_(ix, ix)], mu[ix], cls[ix], lam))
+        rel, ab = rg.exact_loss(Sig, mu, cls, ix, p, f, lam=lam)[:2]
+        g = rg.grid_loss(Sig, mu, cls, ix, p, f, 20001, lam=lam)
+        close(ab, g[:, 2].max(), 1e-9 + 1e-3 * ab, f"абсолютна, lambda={lam}")
+        close(rel, g[:, 1].max(), 1e-6 + 1e-3 * rel, f"відносна, lambda={lam}")
+
+
 def test_certificate():
     """Межу обчислено для остаточної підмножини; вона не менша за точну втрату, також для зростаючої межі ваги."""
     ix = [tc.ALL_ASSETS.index(a) for a in tc.build_A_star(ret)[0]]

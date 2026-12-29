@@ -109,24 +109,31 @@ if mode == "Опитувальник (модуль M)":
 
     answers = [-1.0] * tc.K_QUESTIONS
     cols = st.columns(3)
-    for k in range(1, st.session_state.step + 1):
+    n_answers, finished = 0, False
+    for k in range(1, min(st.session_state.step, tc.K_QUESTIONS) + 1):
         qi = order[k - 1]
         q_text = tc.QUESTIONS[qi]
         with cols[(k - 1) % 3]:
-            answers[qi] = st.slider(q_text, 0.0, 1.0, 0.5, 0.05, key=f"q{qi}", help=QUESTION_HELP.get(q_text))
+            value = st.slider(q_text, 0.0, 1.0, 0.5, 0.05, key=f"q{qi}", help=QUESTION_HELP.get(q_text))
+        if k == st.session_state.step:  # ще не підтверджено: початкове положення повзунка - не відповідь
+            break
+        answers[qi], n_answers = value, k
         R = tc.predict_risk_profile(model, answers)
         finished = stability.stop_step(path, qk, k, R)
         if finished:  # правило спрацювало: подальші відповіді не використовуються
             break
-    n_answers = k
 
     b1, b2, _ = st.columns([1, 1, 3])
     with b1:
         if not finished:
-            st.button("Наступне питання", on_click=lambda: st.session_state.update(step=n_answers + 1))
+            st.button("Відповісти", on_click=lambda: st.session_state.update(step=n_answers + 2))
+            st.caption("Відповідь зараховується після натискання кнопки.")
     with b2:
         st.button("Почати спочатку", on_click=lambda: st.session_state.update(step=1))
 
+    if not n_answers:
+        st.info("Дайте відповідь на перше питання й натисніть «Відповісти».")
+        st.stop()
     state = "Опитування завершено за правилом зупинки" if finished else "Попередня оцінка"
     st.success(f"{state}: за {n_answers} з {tc.K_QUESTIONS} відповідями **R̂(u) = {R:.3f}**")
     q_radius = q_rule if finished else qk[n_answers]
