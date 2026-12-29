@@ -90,7 +90,7 @@ python3 experiments/test_checks.py
 | 3.3, 3.4 | рис. 3.5а, 3.7–3.9 | `fig_eps.py` | до 10 с |
 | 3.4.1 | табл. 3.2д: найкращий єдиний профіль | `exp_single_profile.py` | до 1 хв |
 | 3.4.1 | табл. 3.2д: правило зупинки прототипу | `exp_personal_stop.py` | до 2 хв |
-| 3.4.1 | табл. 3.2е: правило зупинки й стала довжина | `exp_adaptive_value.py` | до 2 хв |
+| 3.4.1 | табл. 3.2е: правило зупинки й наперед задана довжина | `exp_adaptive_value.py` | до 2 хв |
 | 3.4 | розрахунок на $A^*$ | `practical_backtest.py` | до 10 с |
 | 3.4 | bootstrap-інтервали на $A^*$ | `backtest_confidence_intervals.py` | до 1 хв |
 | 3.4 | чутливість до $\lambda$ на $A^*$ | `lambda_calibration.py` | до 10 с |

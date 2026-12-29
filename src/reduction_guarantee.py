@@ -61,7 +61,7 @@ def feasible(Sigma, mu, cls, I):
 
 
 def reduce_with_guarantee(Sigma, mu, cls, start, eps, lam=0.5, prune=True, zero=1e-10):
-    """eps - допустима ВІДНОСНА втрата цільової функції для всіх R з [0,1]."""
+    """eps - допустима відносна втрата цільової функції для всіх R з [0,1]."""
     cls = np.asarray(cls)
     Q = 2 * lam * Sigma
     c = -(1 - lam) * mu
@@ -165,5 +165,6 @@ def grid_loss(Sigma, mu, cls, I, path, full_path, grid=101, lam=0.5):
         v = np.zeros(len(mu))
         v[I] = w_at(path, r)
         js, jf = F.J(v), F.J(w_at(full_path, r))
-        res.append((r, (js - jf) / abs(jf), js - jf))
+        rel = (js - jf) / abs(jf) if abs(jf) > 1e-14 * F.scale else (0.0 if js - jf <= 1e-14 * F.scale else np.inf)
+        res.append((r, rel, js - jf))
     return np.array(res)

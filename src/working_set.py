@@ -19,7 +19,7 @@ CLASS_OF = {
 
 
 def full_statistics(ret):
-    """Оцінки mu, Sigma на ПОВНІЙ множині A: межа втрати рахується відносно неї."""
+    """Оцінки mu, Sigma на повній множині A: межа втрати рахується відносно неї."""
     X = ret[tc.ALL_ASSETS].dropna().values
     return LedoitWolf().fit(X).covariance_, X.mean(0), np.array([CLASS_OF[a] for a in tc.ALL_ASSETS])
 

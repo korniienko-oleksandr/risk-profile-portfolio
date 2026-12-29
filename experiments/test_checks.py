@@ -91,6 +91,22 @@ def test_loss_lambda():
         close(rel, g[:, 1].max(), 1e-6 + 1e-3 * rel, f"відносна, lambda={lam}")
 
 
+def test_grid_loss_zero():
+    """Нульовий оптимум: дохідності нульові, активи з нульовою дисперсією дають J* = 0."""
+
+    class Zero(Problem):
+        def J(self, w):
+            return 0.0
+
+    orig = rg.Problem
+    try:
+        rg.Problem = Zero
+        rows = rg.grid_loss(Sig, mu, cls, list(range(28)), fp, fp, 11)
+    finally:
+        rg.Problem = orig
+    assert np.all(rows[:, 1] == 0) and np.all(rows[:, 2] == 0)
+
+
 def test_certificate():
     """Межу обчислено для остаточної підмножини; вона не менша за точну втрату, також для зростаючої межі ваги."""
     ix = [tc.ALL_ASSETS.index(a) for a in tc.build_A_star(ret)[0]]
